@@ -1,0 +1,15 @@
+#Begin
+#DataFileName
+run_Dalat_015.dat
+#OutputFileName               
+rrun_Dalat_015_1.root
+#Nevent
+5
+#PreProc
+A1
+A2
+#Analyse
+B1
+#WaveformSave(YES/NO)
+YES
+#End

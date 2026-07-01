@@ -1,0 +1,8 @@
+Compile: g++ -o read_binary_and_PSD_zero_crossing read_binary_and_PSD_zero_crossing.cpp `root-config --glibs --cflags`
+(for modifying code)
+
+/////////////How to run code/////////////////
+Step1: Open "SettingPars.txt" file and change some parameters.
+Step2: Open Ubuntu terminal and use command "./read_binary_and_PSD_zero_crossing"
+Step3: Open "Output" folder.
+Step4: Open terminal-> use command "root -l"-> command "TBrowser b"->Find output file->Double click.

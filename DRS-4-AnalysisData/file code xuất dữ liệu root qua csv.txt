@@ -1,0 +1,97 @@
+
+#include <string>
+#include <vector>
+#include <iostream>
+#include <fstream>
+#include <memory>
+
+#include <TFile.h>
+#include <TH1.h>
+
+// Run: root root_to_3excel_safe.cpp
+void root_to_3excel_safe()
+{
+    std::vector<std::string> root_files = {
+        "/home/minh/Desktop/DRS-4-AnalysisData/DRS-4-AnalysisData/Output/cf252_500k.root",
+        "/home/minh/Desktop/DRS-4-AnalysisData/DRS-4-AnalysisData/Output/co60_100k.root",
+        "/home/minh/Desktop/DRS-4-AnalysisData/DRS-4-AnalysisData/Output/na22_100k.root"
+    };
+
+    std::vector<int> nHists = {
+        500000,
+        100000,
+        100000
+    };
+
+    const int nBins = 1024;
+
+    for (size_t f = 0; f < root_files.size(); f++)
+    {
+        const std::string& root_file = root_files[f];
+        int nHist = nHists[f];
+
+        std::cout << "\nĐang xử lý: " << root_file << std::endl;
+
+        std::unique_ptr<TFile> file(TFile::Open(root_file.c_str()));
+        if (!file || file->IsZombie())
+        {
+            std::cerr << "Không mở được file ROOT\n";
+            continue;
+        }
+
+        // Tạo tên CSV an toàn
+        std::string csv_file = root_file;
+        size_t pos = csv_file.rfind(".root");
+        if (pos == std::string::npos)
+        {
+            std::cerr << " Tên file không hợp lệ\n";
+            continue;
+        }
+        csv_file.replace(pos, 5, ".csv");
+
+        std::ofstream out(csv_file);
+        if (!out.is_open())
+        {
+            std::cerr << "Không tạo được file CSV\n";
+            continue;
+        }
+
+        // Header
+        for (int bin = 0; bin < nBins; bin++)
+        {
+            out << "x" << bin;
+            if (bin < nBins - 1) out << ",";
+        }
+        out << "\n";
+
+        // Data
+        for (int h = 0; h < nHist; h++)
+        {
+            std::string hist_name = "h" + std::to_string(h);
+            TH1* hist = dynamic_cast<TH1*>(file->Get(hist_name.c_str()));
+
+            if (!hist)
+            {
+                std::cerr << "Thiếu " << hist_name
+                          << " dừng file này\n";
+                break;
+            }
+
+            for (int bin = 0; bin < nBins; bin++)
+            {
+                out << hist->GetBinContent(bin + 1);
+                if (bin < nBins - 1) out << ",";
+            }
+            out << "\n";
+
+            if (h % 10000 == 0)
+                std::cout << "  ➜ đã ghi h" << h << std::endl;
+        }
+
+        out.close();
+        std::cout << "Đã xuất: " << csv_file << std::endl;
+    }
+
+    std::cout << "\nĐÃ XONG CẢ 3 FILE\n";
+}
+

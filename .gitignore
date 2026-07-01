@@ -1,0 +1,28 @@
+# Raw and generated experiment data
+DRS-4-AnalysisData/Data/*
+!DRS-4-AnalysisData/Data/README.md
+DRS-4-AnalysisData/Output/*
+!DRS-4-AnalysisData/Output/README.md
+*.dat
+*.root
+*.csv
+
+# Build artifacts and binaries
+DRS-4-AnalysisData/read_binary_and_PSD_zero_crossing
+*.o
+*.obj
+*.so
+*.dll
+*.exe
+*.out
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+~$*
